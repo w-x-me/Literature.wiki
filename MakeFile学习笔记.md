@@ -40,30 +40,45 @@ inherit-product函数除了会执行通过起参数传入的Makefile文件之外
 类似var=x.c.c bar.c
 $(var:%.c=%.o)
 ## findstring
-查找字符串函数$(findstring <find>,<in>)，在<in>中寻找<find>,如果找到，就返回<find>,未找到返回空
+查找字符串函数$(findstring \<find\>,\<in\>)，在\<in\>中寻找\<find\>,如果找到，就返回\<find\>,未找到返回空
 ## filter
-过滤函数$(filter <pattern>,<text>)，以<pattern>模式过滤<text>字符中的单词，保留符合模式<pattern>的单词
+过滤函数$(filter \<pattern\>,\<text\>)，以\<pattern\>模式过滤\<text\>字符中的单词，保留符合模式\<pattern\>的单词
 
 ## filte
-返过滤函数$(filter <pattern>,<text>)，以<pattern>模式过滤<text>字符串中的单词，去除符合模式<pattern>的单词，可以有多个模式
+返过滤函数$(filter \<pattern\>,\<text\>)，以\<pattern\>模式过滤\<text\>字符串中的单词，去除符合模式\<pattern\>的单词，可以有多个模式
 
 ## sort
-排序函数$(sort <list>)，同时户去掉重复的单词，排序按照首字母排序
+排序函数$(sort \<list\>)，同时户去掉重复的单词，排序按照首字母排序
 
 ## word
-取单词函数$(word <n>,<text>),取字符串<text>中第<n>个单词
+取单词函数$(word \<n\>,\<text\>),取字符串\<text\>中第\<n\>个单词
 
 ## wordlist
-取单词串函数$(wordlist <s>,<e>,<text>),从字符串<text>中取<s>到<e>的单词字串
+取单词串函数$(wordlist \<s\>,\<e\>,\<text\>),从字符串\<text\>中取\<s\>到\<e\>的单词字串
 
 ## words
-统计单词个数$(words <text>),统计<text>中字符串中的单词个数
+统计单词个数$(words \<text\>),统计<text>中字符串中的单词个数
 
 ## firstword
-取字符串中第一个单词函数$(firstword <text>)
+取字符串中第一个单词函数$(firstword \<text\>)
 # 文件名操作函数
 ## dir
-取目录函数$(dir <name....>),从<name>中取出目录部分
+取目录函数$(dir \<name....\>),从\<name\>中取出目录部分
+## notdir
+取文件函数$(notdir \<name\>),从\<name\>中取出文件名
+## suffix
+取后缀函数$(suffix \<names\>),从\<name\>中文件名的后缀
+## basename
+取前缀函数$(basename \<names\>,从\<names\>中取文件名的前缀
+## addsuffix
+加后缀函数$(addsufix \<suffix\>,\<names..\>),把\<suffix\>加到\<names\>每个单词的后面
+## addprefix
+加前缀函数，类似上面
+## jion
+连接函数$(jion \<list1\>,\<list2\>),将\<list1\>中的单词对应加入到\<list2\>中
+## foreach
+循环函数(foreach \<var\>,\<list\>,\<text\>)
+
 
 
 # 注意点
