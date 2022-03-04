@@ -40,29 +40,31 @@ inherit-product函数除了会执行通过起参数传入的Makefile文件之外
 类似var=x.c.c bar.c
 $(var:%.c=%.o)
 ## findstring
-查找字符串函数$(findstring \<find\>,\<in\>)，在<in>中寻找<find>,如果找到，就返回<find>,未找到返回空
+查找字符串函数$(findstring <find>,<in>)，在<in>中寻找<find>,如果找到，就返回<find>,未找到返回空
 ## filter
-过滤函数$(filter \<pattern\>,\<text\>)，以<pattern>模式过滤<text>字符中的单词，保留符合模式<pattern>的单词
+过滤函数$(filter <pattern>,<text>)，以<pattern>模式过滤<text>字符中的单词，保留符合模式<pattern>的单词
 
 ## filte
-返过滤函数$(filter \<pattern\>,\<text\>)，以<pattern>模式过滤<text>字符串中的单词，去除符合模式<pattern>的单词，可以有多个模式
+返过滤函数$(filter <pattern>,<text>)，以<pattern>模式过滤<text>字符串中的单词，去除符合模式<pattern>的单词，可以有多个模式
 
 ## sort
-排序函数$(sort \<list\>)，同时户去掉重复的单词，排序按照首字母排序
+排序函数$(sort <list>)，同时户去掉重复的单词，排序按照首字母排序
 
 ## word
-取单词函数$(word \<n\>,\<text\>),取字符串<text>中第<n>个单词
+取单词函数$(word <n>,<text>),取字符串<text>中第<n>个单词
 
 ## wordlist
-取单词串函数$(wordlist \<s\>,\<e\>,\<text\>),从字符串<text>中取<s>到<e>的单词字串
+取单词串函数$(wordlist <s>,<e>,<text>),从字符串<text>中取<s>到<e>的单词字串
 
 ## words
-统计单词个数$(words \<text\>),统计\<text\>中字符串中的单词个数
+统计单词个数$(words <text>),统计<text>中字符串中的单词个数
 
 ## firstword
-取字符串中第一个单词函数$(firstword \<text\>)
+取字符串中第一个单词函数$(firstword <text>)
 # 文件名操作函数
 ## dir
+取目录函数$(dir <name....>),从<name>中取出目录部分
+
 
 # 注意点
 1、通过命令行定义的变量会被传递，文件中定义的变量不会被传递
