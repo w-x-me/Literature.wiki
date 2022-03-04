@@ -60,7 +60,7 @@ $(var:%.c=%.o)
 统计单词个数$(words <text>),统计<text>中字符串中的单词个数
 
 ## firstword
-取字符串中第一个单词函数$(firstword <text>)
+取字符串中第一个单词函数$(firstword \<text\>)
 
 
 # 注意点
