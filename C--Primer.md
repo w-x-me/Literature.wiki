@@ -27,6 +27,15 @@
 不能改变枚举成员的值  
 3、每个enum都定义一种唯一类型  
 枚举类型的对象的初始化或复制，只能通过枚举成员或同一枚举类型的其他对象来进行。
+## 2.8 类类型
+1、calss关键字定义类，默认为private成员；strunc关键字定义类，默认为public成员  
+## 2.9编写自己的头文件
+1、避免头文件被反复定义，导致变异报错
+`#ifnedf SALESITME_H
+define SALESITME_H
+//头文件内容
+#endif`
+
 
 习题答案：  
 https://wenku.baidu.com/view/046911fc350cba1aa8114431b90d6c85ec3a8813.html
