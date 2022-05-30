@@ -35,7 +35,12 @@
 define SALESITME_H
 //头文件内容
 #endif`
-
+# 第3章 标准库类型
+## 3.1 标准库string类型
+1、getline接受俩个参数：一个输入流对象和一个string对象。遇到换行符，读取结束，并且不会将换行符储存在string对象中
+2、string s;cin>>s;遇到空格，输入会结束
+3、string对象常用操作:https://www.cnblogs.com/w-x-me/p/6790569.html
+4、string.size()用string::size_type接收
 
 习题答案：  
 https://wenku.baidu.com/view/046911fc350cba1aa8114431b90d6c85ec3a8813.html
