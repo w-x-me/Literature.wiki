@@ -68,13 +68,27 @@ void perror(const char *msg);
 ## 3.3 函数open和openat
 1、调用open或openat函数可以打开或创建一个文件，返回的文件描述符一定是最小的未用描述符数值
 `include<fcntl.h>`  
-`int open(const char *path,int oflag,.../*mode_t mode*/);
-***int openat(int fd,const char *path,int oflag,)
-`
-## 函数lseek
+`int open(const char *path,int oflag,.../*mode_t mode*/);'  
+`int openat(int fd,const char *path,int oflag,.../*mode_t mode*/);'
+oflg可以用一个或过个常亮进行“或”运算构成offlag
+## 3.4函数creat
+调用creat创建一个新文件，只写方式打开所创建的文件
+`#include<fcntl.h>`  
+`int creat(const char *path,mode_t mode);//返回值：若成功，返回之二写打开的文件描述符；若出错返回-1`
+## 3.5 函数close
+调用close函数关闭一个打开文件。
+int close(int fd)；  
+关闭一个文件还会释放该进程加在该文件上的所有记录锁。
 
-`#include<unistd.h>
-off_t lseek(int fd,off_t offset,int whence`
-* 若whence是SEEK_SET,则将该文件的偏移量设置为距文件开始处offset个字节
+## 3.6 函数lseek
+当打开一个文件时，除非指定O_APPEND选项，否则该偏移量被设置为0。
+`#include<unistd.h>`  
+`off_t lseek(int fd,off_t offset,int whence`  
+* 若whence是SEEK_SET,则将该文件的偏移量设置为距文件开始处offset个字节 
 * 若whence是SEEK_CUR,则将该文件的偏移量设置为其当前值加offset,offset可为正或负
 * 若whence是SEEK_END,则将该文件的偏移量设置为文件长度加offset,offset可为正或负
+1、如果文件描述指向是一个管道、FIFO或网络套接字，则lseek则返回-1。
+2、lseek指向的位置大于文件末尾位置，在添加字符也可以，产生的“空洞”不占内存空间。  
+## 3.7 函数read
+调用函数read函数从打开文件中读数据。
+ssize_t read(int fd,void *buf,size_t nbytes);//返回值：读到字节数，若已到达文件尾，返回0；若出错，返回-1
