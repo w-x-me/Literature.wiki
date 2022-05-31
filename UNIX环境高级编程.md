@@ -39,8 +39,40 @@ void perror(const char *msg);
 3、系统调用同城提供一种最小接口，而库函数通常提供比较复杂的功能。  
 # 第2章 UNIX标准及实现
 标准化工作就是对每种实现必须定义的各种限制进行说明
-# 文件I/O
+## 2.2 UNIX标准化
+1、ISO C标准的意图是提供C程序的可移植性，使其能适合于大量不同的操作系统，而不只是适合UNIX系统。  
+2、restrict关键字告诉编译器，哪些指针引用是可以优化的，其方法是指出指针引用的对象在函数中只通过该指针进行访问。  
+3、POSIX指的是可移植操作系统接口，目的是提升应用程序在各种UNIX系统环境之间的可移植性。 
+## 2.3 UNIX系统实现
+1、标准只是接口的规范。  
+## 2.5 限制
+1、ISO C定义的所有编译时限制都列在头文件<limits.h>中。  
+2、运行时限制可以调用下面3个函数之一获得  
+`long sysconf(int name);`  
+`long pathconf(const char *pathname,int name);`  
+`log fpathcong(int fd,int name);`
+## 2.6 选项
+1、处理选项方法  
+  （1）编译时选项定义在<unistd.h>。
+   (2)与文件或目录无关的运行时选线用sysconf函数来判断  
+   (3)与文件或目录有关的运行时选项通过pathconf或fpathconf函数来判断  
+## 2.8 基本系统数据类型
+1、头文件<sys/types.h>中定义了某些与实现有关的数据类型，他们称为基本系统数据类型。不需要考虑因系统不同而变化的程序实现细节
+
+# 第3章 文件I/O
+## 3.1 引言
+1、大多数文件I/O只需要用到5个函数：open、read、lseek以及close。
+2、不带缓冲指的每个read和write都调用内核中的一个系统调用
+## 3.2 文件描述符
+1、所有打开的文件都通过文件描述符引用。文件描述符是一个非负整数
+## 3.3 函数open和openat
+1、调用open或openat函数可以打开或创建一个文件，返回的文件描述符一定是最小的未用描述符数值
+`include<fcntl.h>`  
+`int open(const char *path,int oflag,.../*mode_t mode*/);
+***int openat(int fd,const char *path,int oflag,)
+`
 ## 函数lseek
+
 `#include<unistd.h>
 off_t lseek(int fd,off_t offset,int whence`
 * 若whence是SEEK_SET,则将该文件的偏移量设置为距文件开始处offset个字节
