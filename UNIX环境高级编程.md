@@ -92,3 +92,6 @@ int close(int fd)；
 ## 3.7 函数read
 调用函数read函数从打开文件中读数据。
 ssize_t read(int fd,void *buf,size_t nbytes);//返回值：读到字节数，若已到达文件尾，返回0；若出错，返回-1
+## 3.8 函数write
+调用write函数向打开文件写数据
+ssize_t write(int fd,const void *buf,size_t nbytes);
